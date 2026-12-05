@@ -1,0 +1,625 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/menu_backdrop.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/icons/dabba_icon.png" id="3"]
+[ext_resource type="FontVariation" path="res://assets/fonts/font_display.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/icons/code_1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/icons/code_2.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/icons/code_3.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/icons/code_4.png" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_modal.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/locker_modal.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://assets/icons/locker_icon.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/textures/map_neighborhood.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/textures/map_monsoon.png" id="13"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mode_card"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.14, 0.09, 0.07, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.72, 0.24, 0.92)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_card"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.16, 0.11, 0.08, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.72, 0.24, 0.92)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.04, 0.02, 0.56)
+
+[node name="MarginRoot" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="MarginRoot"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderBox" type="CenterContainer" parent="MarginRoot/MainVBox"]
+layout_mode = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="MarginRoot/MainVBox/HeaderBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LogoIcon" type="TextureRect" parent="MarginRoot/MainVBox/HeaderBox/TitleRow"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleText" type="VBoxContainer" parent="MarginRoot/MainVBox/HeaderBox/TitleRow"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MarginRoot/MainVBox/HeaderBox/TitleRow/TitleText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 56
+text = "DABBA"
+
+[node name="SubtitleLabel" type="Label" parent="MarginRoot/MainVBox/HeaderBox/TitleRow/TitleText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 19
+text = "DELIVER THE CHAOS — TIFFIN TRANSIT TEAM"
+
+[node name="ModePanel" type="CenterContainer" parent="MarginRoot/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ModeGrid" type="HBoxContainer" parent="MarginRoot/MainVBox/ModePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SoloCard" type="PanelContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid"]
+custom_minimum_size = Vector2(250, 215)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mode_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/SoloCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SoloBtn" type="Button" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/SoloCard/VBox"]
+layout_mode = 2
+text = "SOLO ROUTES"
+
+[node name="SoloDesc" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/SoloCard/VBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Handcrafted delivery shifts with 1-3 Star mastery"
+autowrap_mode = 3
+
+[node name="SoloBest" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/SoloCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "BEST: 0"
+
+[node name="EndlessCard" type="PanelContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid"]
+custom_minimum_size = Vector2(250, 215)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mode_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/EndlessCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EndlessBtn" type="Button" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/EndlessCard/VBox"]
+layout_mode = 2
+text = "ENDLESS DELIVERY"
+
+[node name="EndlessDesc" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/EndlessCard/VBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Non-stop rush! Deliver fast to extend the shift clock"
+autowrap_mode = 3
+
+[node name="EndlessBest" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/EndlessCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "BEST: 0"
+
+[node name="TeamCard" type="PanelContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid"]
+custom_minimum_size = Vector2(250, 215)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mode_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/TeamCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TeamBtn" type="Button" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/TeamCard/VBox"]
+layout_mode = 2
+text = "TEAM EXPRESS (3v3)"
+
+[node name="TeamDesc" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/TeamCard/VBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Team Saffron vs Team Monsoon! Pass & chain to win"
+autowrap_mode = 3
+
+[node name="TeamBest" type="Label" parent="MarginRoot/MainVBox/ModePanel/ModeGrid/TeamCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "BEST: 0"
+
+[node name="FooterRow" type="HBoxContainer" parent="MarginRoot/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatsLabel" type="Label" parent="MarginRoot/MainVBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 17
+text = "DELIVERIES: 0   |   STARS: 0   |   BEST CHAIN: x0"
+autowrap_mode = 3
+
+[node name="LockerBtn" type="Button" parent="MarginRoot/MainVBox/FooterRow"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+text = "LOCKER"
+icon = ExtResource("11")
+expand_icon = true
+
+[node name="TutorialBtn" type="Button" parent="MarginRoot/MainVBox/FooterRow"]
+layout_mode = 2
+text = "HOW TO PLAY"
+
+[node name="SettingsBtn" type="Button" parent="MarginRoot/MainVBox/FooterRow"]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="RouteSelectModal" type="CanvasLayer" parent="."]
+layer = 25
+visible = false
+
+[node name="Dim" type="ColorRect" parent="RouteSelectModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.74)
+
+[node name="MarginRoot" type="MarginContainer" parent="RouteSelectModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Center" type="CenterContainer" parent="RouteSelectModal/MarginRoot"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="RouteSelectModal/MarginRoot/Center"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RouteSelectModal/MarginRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 26
+text = "SELECT MAP & SOLO ROUTE"
+horizontal_alignment = 1
+
+[node name="MapSwitchRow" type="HBoxContainer" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapBtnNeighborhood" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/MapSwitchRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Neighborhood Express"
+
+[node name="MapBtnMonsoon" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/MapSwitchRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Monsoon Market"
+
+[node name="Route1" type="VBoxContainer" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Btn" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route1"]
+layout_mode = 2
+text = "1. Morning Chai Run"
+
+[node name="Desc" type="Label" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Deliver 8 tiffins across 2 nearby stops in 120s"
+autowrap_mode = 3
+
+[node name="Route2" type="VBoxContainer" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Btn" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route2"]
+layout_mode = 2
+text = "2. Lunch Hour Rush"
+
+[node name="Desc" type="Label" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Deliver 12 tiffins across all 4 stops in 150s"
+autowrap_mode = 3
+
+[node name="Route3" type="VBoxContainer" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Btn" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route3"]
+layout_mode = 2
+text = "3. Festival Express"
+
+[node name="Desc" type="Label" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox/Route3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Deliver 16 tiffins with puddles & hot orders in 165s"
+autowrap_mode = 3
+
+[node name="BackBtn" type="Button" parent="RouteSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"
+
+[node name="MapSelectModal" type="CanvasLayer" parent="."]
+layer = 25
+visible = false
+
+[node name="Dim" type="ColorRect" parent="MapSelectModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.76)
+
+[node name="MarginRoot" type="MarginContainer" parent="MapSelectModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="Center" type="CenterContainer" parent="MapSelectModal/MarginRoot"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="MapSelectModal/MarginRoot/Center"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MapSelectModal/MarginRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 28
+text = "CHOOSE YOUR NEIGHBORHOOD"
+horizontal_alignment = 1
+
+[node name="MapsRow" type="HBoxContainer" parent="MapSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NeighborhoodCard" type="PanelContainer" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_card")
+
+[node name="VBox" type="VBoxContainer" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Preview" type="TextureRect" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard/VBox"]
+custom_minimum_size = Vector2(280, 148)
+layout_mode = 2
+texture = ExtResource("12")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "Neighborhood Express"
+
+[node name="BadgeLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.96, 0.72, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 13
+text = "SUNNY COURTYARD"
+
+[node name="DescLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard/VBox"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+text = "Sunlit terracotta courtyard, corner storefronts & open passing lanes."
+autowrap_mode = 3
+
+[node name="PlayBtn" type="Button" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/NeighborhoodCard/VBox"]
+layout_mode = 2
+text = "START SHIFT"
+
+[node name="MonsoonCard" type="PanelContainer" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_card")
+
+[node name="VBox" type="VBoxContainer" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Preview" type="TextureRect" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard/VBox"]
+custom_minimum_size = Vector2(280, 148)
+layout_mode = 2
+texture = ExtResource("13")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.90, 1.0, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "Monsoon Market"
+
+[node name="BadgeLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 1.0, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 13
+text = "RAINY BAZAAR • SPEED PUDDLES"
+
+[node name="DescLabel" type="Label" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard/VBox"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+text = "Covered bazaar stalls, glowing lanterns, falling rain & hydro-boost puddles!"
+autowrap_mode = 3
+
+[node name="PlayBtn" type="Button" parent="MapSelectModal/MarginRoot/Center/Panel/VBox/MapsRow/MonsoonCard/VBox"]
+layout_mode = 2
+text = "START SHIFT"
+
+[node name="BackBtn" type="Button" parent="MapSelectModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"
+
+[node name="TutorialModal" type="CanvasLayer" parent="."]
+layer = 25
+visible = false
+
+[node name="Dim" type="ColorRect" parent="TutorialModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.72)
+
+[node name="MarginRoot" type="MarginContainer" parent="TutorialModal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Center" type="CenterContainer" parent="TutorialModal/MarginRoot"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="TutorialModal/MarginRoot/Center"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Tutorial text"
+autowrap_mode = 3
+
+[node name="CodeLegend" type="HBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Z1" type="VBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z1"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1 • Chai Stall"
+horizontal_alignment = 1
+
+[node name="Z2" type="VBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z2"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "2 • Tailor"
+horizontal_alignment = 1
+
+[node name="Z3" type="VBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z3"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "3 • Bakery"
+horizontal_alignment = 1
+
+[node name="Z4" type="VBoxContainer" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z4"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialModal/MarginRoot/Center/Panel/VBox/CodeLegend/Z4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "4 • Bookshop"
+horizontal_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="TutorialModal/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CLOSE"
+
+[node name="LockerModal" parent="." instance=ExtResource("10")]
+
+[node name="SettingsModal" parent="." instance=ExtResource("9")]

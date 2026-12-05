@@ -1,0 +1,520 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/icons/timer_icon.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/icons/dabba_icon.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/icons/chain_icon.png" id="5"]
+[ext_resource type="FontVariation" path="res://assets/fonts/font_display.tres" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/minimap.gd" id="7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.12, 0.09, 0.07, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.74, 0.25, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_compact_card"]
+content_margin_left = 9.0
+content_margin_top = 7.0
+content_margin_right = 9.0
+content_margin_bottom = 7.0
+bg_color = Color(0.10, 0.08, 0.06, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.74, 0.25, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_btn"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10, 0.56, 0.56, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.98, 0.96, 0.9)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="MarginRoot" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="WaypointLayer" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MarginRoot"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TimerCard" type="PanelContainer" parent="MarginRoot/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="MarginRoot/TopRow/TimerCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="MarginRoot/TopRow/TimerCard/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="MarginRoot/TopRow/TimerCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 22
+text = "2:00"
+
+[node name="OvertimeLabel" type="Label" parent="MarginRoot/TopRow/TimerCard/HBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 20
+text = "OVERTIME!"
+
+[node name="ScoreCard" type="PanelContainer" parent="MarginRoot/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="MarginRoot/TopRow/ScoreCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="MarginRoot/TopRow/ScoreCard/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreValue" type="Label" parent="MarginRoot/TopRow/ScoreCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 19
+text = "SCORE: 0"
+
+[node name="DeliveriesValue" type="Label" parent="MarginRoot/TopRow/ScoreCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 19
+text = "DELIVERED: 0"
+
+[node name="TeamScoresCard" type="PanelContainer" parent="MarginRoot/TopRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="MarginRoot/TopRow/TeamScoresCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SaffronScore" type="Label" parent="MarginRoot/TopRow/TeamScoresCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.68, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 18
+text = "SAFFRON 0"
+
+[node name="Vs" type="Label" parent="MarginRoot/TopRow/TeamScoresCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "vs"
+
+[node name="MonsoonScore" type="Label" parent="MarginRoot/TopRow/TeamScoresCard/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.62, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 18
+text = "MONSOON 0"
+
+[node name="ChainBadge" type="PanelContainer" parent="MarginRoot/TopRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="MarginRoot/TopRow/ChainBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="MarginRoot/TopRow/ChainBadge/HBox"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChainLabel" type="Label" parent="MarginRoot/TopRow/ChainBadge/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 18
+text = "CHAIN x2"
+
+[node name="Spacer" type="Control" parent="MarginRoot/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PauseBtn" type="Button" parent="MarginRoot/TopRow"]
+custom_minimum_size = Vector2(46, 42)
+layout_mode = 2
+focus_mode = 0
+text = "II"
+
+[node name="ObjectiveCenter" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ObjectiveBanner" type="PanelContainer" parent="MarginRoot/ObjectiveCenter"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -225.0
+offset_top = 54.0
+offset_right = 225.0
+offset_bottom = 94.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="MarginRoot/ObjectiveCenter/ObjectiveBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ObjectiveIcon" type="TextureRect" parent="MarginRoot/ObjectiveCenter/ObjectiveBanner/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ObjectiveLabel" type="Label" parent="MarginRoot/ObjectiveCenter/ObjectiveBanner/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 16
+text = "Step 1: Go to a glowing Tiffin Rack -> [E] GRAB"
+horizontal_alignment = 1
+
+[node name="LeftDock" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CarriedStackPanel" type="PanelContainer" parent="MarginRoot/LeftDock"]
+visible = false
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 1
+anchors_preset = 0
+offset_top = 60.0
+offset_right = 236.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_compact_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/LeftDock/CarriedStackPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="MarginRoot/LeftDock/CarriedStackPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="MarginRoot/LeftDock/CarriedStackPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 13
+text = "CARRIED STACK"
+
+[node name="CountLabel" type="Label" parent="MarginRoot/LeftDock/CarriedStackPanel/VBox/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 13
+text = "0/6"
+
+[node name="StackRows" type="VBoxContainer" parent="MarginRoot/LeftDock/CarriedStackPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="RightDock" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MiniMapPanel" type="PanelContainer" parent="MarginRoot/RightDock"]
+custom_minimum_size = Vector2(164, 130)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 58.0
+offset_bottom = 188.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_compact_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/RightDock/MiniMapPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="HeaderRow" type="HBoxContainer" parent="MarginRoot/RightDock/MiniMapPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="MarginRoot/RightDock/MiniMapPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 12
+text = "RADAR"
+
+[node name="MiniMap" type="Control" parent="MarginRoot/RightDock/MiniMapPanel/VBox"]
+custom_minimum_size = Vector2(146, 102)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("7")
+
+[node name="BottomCenterDock" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StackCard" type="PanelContainer" parent="MarginRoot/BottomCenterDock"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -105.0
+offset_top = -54.0
+offset_right = 105.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginRoot/BottomCenterDock/StackCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="BalanceRow" type="HBoxContainer" parent="MarginRoot/BottomCenterDock/StackCard/VBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StabilityHeader" type="Label" parent="MarginRoot/BottomCenterDock/StackCard/VBox/BalanceRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 13
+text = "BALANCE"
+
+[node name="StabilityBar" type="ProgressBar" parent="MarginRoot/BottomCenterDock/StackCard/VBox/BalanceRow"]
+custom_minimum_size = Vector2(140, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="StackRow" type="HBoxContainer" parent="MarginRoot/BottomCenterDock/StackCard/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="StackEmptyLabel" type="Label" parent="MarginRoot/BottomCenterDock/StackCard/VBox/StackRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 0.88)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 14
+text = "HANDS EMPTY (0/6)"
+
+[node name="StackSlots" type="HBoxContainer" parent="MarginRoot/BottomCenterDock/StackCard/VBox/StackRow"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CalloutCenter" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CalloutLabel" type="Label" parent="MarginRoot/CalloutCenter"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 106.0
+offset_right = 240.0
+offset_bottom = 154.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 32
+text = "DELIVERED!"
+horizontal_alignment = 1
+
+[node name="TouchDock" type="Control" parent="MarginRoot"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="MarginRoot/TouchDock"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -134.0
+offset_right = 134.0
+offset_bottom = -4.0
+grow_vertical = 0
+script = ExtResource("2")
+
+[node name="ActionButtons" type="VBoxContainer" parent="MarginRoot/TouchDock"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -188.0
+offset_top = -114.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="MarginRoot/TouchDock/ActionButtons"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="PassBtn" type="Button" parent="MarginRoot/TouchDock/ActionButtons/TopRow"]
+custom_minimum_size = Vector2(84, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+text = "PASS"
+
+[node name="GrabBtn" type="Button" parent="MarginRoot/TouchDock/ActionButtons/TopRow"]
+custom_minimum_size = Vector2(90, 50)
+layout_mode = 2
+focus_mode = 0
+text = "GRAB"
+
+[node name="JumpBtn" type="Button" parent="MarginRoot/TouchDock/ActionButtons"]
+custom_minimum_size = Vector2(102, 46)
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+text = "JUMP"

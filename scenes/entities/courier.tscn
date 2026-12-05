@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/courier.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/courier.glb" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_courier"]
+radius = 0.36
+height = 1.65
+
+[sub_resource type="TorusMesh" id="TorusMesh_player"]
+inner_radius = 0.50
+outer_radius = 0.64
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+albedo_color = Color(1, 0.85, 0.25, 0.85)
+emission_enabled = true
+emission = Color(1, 0.85, 0.25, 1)
+emission_energy_multiplier = 0.8
+
+[node name="Courier" type="CharacterBody3D" groups=["couriers", "pf_entity"]]
+floor_stop_on_slope = true
+floor_max_angle = 0.95
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("CapsuleShape3D_courier")
+
+[node name="CourierModel" parent="." instance=ExtResource("2")]
+
+[node name="StackRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0.06)
+
+[node name="PlayerRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_player")
+surface_material_override/0 = SubResource("StandardMaterial3D_ring")
+
+[node name="ArcPreview" type="Node3D" parent="."]

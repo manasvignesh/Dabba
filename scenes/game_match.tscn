@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_match.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_modal.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_overlay.tscn" id="5"]
+[ext_resource type="FontVariation" path="res://assets/fonts/font_display.tres" id="6"]
+
+[node name="GameMatch" type="Node3D" groups=["pf_scene"]]
+script = ExtResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 18.2, 16.5)
+fov = 48.0
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="PauseOverlay" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+visible = false
+
+[node name="Dim" type="ColorRect" parent="PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.65)
+
+[node name="MarginRoot" type="MarginContainer" parent="PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay/MarginRoot"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/MarginRoot/Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/MarginRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="PauseOverlay/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PauseOverlay/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="SettingsBtn" type="Button" parent="PauseOverlay/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="RestartBtn" type="Button" parent="PauseOverlay/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+text = "RESTART"
+
+[node name="MenuBtn" type="Button" parent="PauseOverlay/MarginRoot/Center/Panel/VBox"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="SettingsModal" parent="." instance=ExtResource("4")]
+
+[node name="ResultsOverlay" parent="." instance=ExtResource("5")]
